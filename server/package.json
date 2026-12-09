@@ -3,13 +3,15 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "node --watch src/index.js",
-    "start": "node src/index.js",
-    "seed": "node src/seed.js"
+    "dev": "node --env-file-if-exists=../.env --watch src/dev.js",
+    "start": "node --env-file-if-exists=../.env src/dev.js",
+    "db:setup": "node --env-file-if-exists=../.env scripts/setup-db.js",
+    "db:migrar-local": "node --env-file-if-exists=../.env scripts/migrar-sqlite.js"
   },
   "dependencies": {
     "exceljs": "^4.4.0",
     "express": "^5.1.0",
-    "multer": "^2.0.0"
+    "multer": "^2.0.0",
+    "postgres": "^4.3.0"
   }
 }

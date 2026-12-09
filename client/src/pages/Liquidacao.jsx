@@ -51,7 +51,7 @@ export default function Liquidacao() {
         </div>
         <div className="topo-acoes">
           <SeletorPeriodo periodo={periodo} onChange={(p) => navigate('/liquidacao/' + p)} />
-          <a className="btn" href={`/api/exportar/${periodo}`}><Download size={16} />Exportar Excel</a>
+          <button className="btn" onClick={() => api.descarregar(`/exportar/${periodo}`, `LIQUIDACOES_PT_${periodo.replace('-', '_')}.xlsx`).catch((e) => setErro(e.message))}><Download size={16} />Exportar Excel</button>
         </div>
       </header>
       <Erro msg={erro} />

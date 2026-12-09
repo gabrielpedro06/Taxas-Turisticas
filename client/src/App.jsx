@@ -1,6 +1,9 @@
 import { NavLink, Route, Routes, Navigate } from 'react-router-dom';
 import { useEffect, useState } from 'react';
-import { LayoutDashboard, ReceiptText, Home, Landmark, Upload, Settings, Euro } from 'lucide-react';
+import { LayoutDashboard, ReceiptText, Home, Landmark, Upload, Settings, Euro, LogOut } from 'lucide-react';
+import { supabase, configurado } from './supabase.js';
+import Login from './pages/Login.jsx';
+import { ACarregar } from './components/ui.jsx';
 import { api } from './api.js';
 import Painel from './pages/Painel.jsx';
 import Liquidacao from './pages/Liquidacao.jsx';
@@ -23,6 +26,27 @@ function ContadorAlertas() {
 }
 
 export default function App() {
+  const [sessao, setSessao] = useState(undefined); // undefined = a verificar
+
+  useEffect(() => {
+    if (!configurado) return;
+    supabase.auth.getSession().then(({ data }) => setSessao(data.session));
+    const { data } = supabase.auth.onAuthStateChange((_e, s) => setSessao(s));
+    return () => data.subscription.unsubscribe();
+  }, []);
+
+  if (!configurado) {
+    return (
+      <div className="cartao aviso-config">
+        <h2>Falta configurar a Supabase</h2>
+        <p>Cria o ficheiro <code>.env</code> na raiz do projeto (vê <code>.env.example</code>) com
+          <code>VITE_SUPABASE_URL</code> e <code>VITE_SUPABASE_PUBLISHABLE_KEY</code>, e reinicia o <code>npm run dev</code>.</p>
+      </div>
+    );
+  }
+  if (sessao === undefined) return <ACarregar />;
+  if (!sessao) return <Login />;
+
   return (
     <div className="app">
       <aside className="lateral">
@@ -42,7 +66,10 @@ export default function App() {
           <NavLink to="/importar"><Upload size={18} />Importar reservas</NavLink>
           <NavLink to="/configuracoes"><Settings size={18} />Configurações</NavLink>
         </nav>
-        <div className="lateral-rodape">Algarve · taxa turística municipal</div>
+        <div className="utilizador">
+          <span title={sessao.user.email}>{sessao.user.email}</span>
+          <button className="btn-icone" onClick={() => supabase.auth.signOut()} aria-label="Sair" title="Sair"><LogOut size={17} /></button>
+        </div>
       </aside>
       <main className="conteudo">
         <Routes>

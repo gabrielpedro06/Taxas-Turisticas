@@ -137,7 +137,7 @@ export default function Importar() {
             <thead><tr><th>Data</th><th>Ficheiro</th><th className="n">Linhas</th><th className="n">Novas</th><th className="n">Atualizadas</th></tr></thead>
             <tbody>
               {historico.map((h) => (
-                <tr key={h.id}><td>{data(h.importado_em)} {h.importado_em.slice(11, 16)}</td><td>{h.ficheiro}</td><td className="n">{h.linhas}</td><td className="n">{h.inseridas}</td><td className="n">{h.atualizadas}</td></tr>
+                <tr key={h.id}><td>{new Date(h.importado_em).toLocaleString('pt-PT', { dateStyle: 'short', timeStyle: 'short' })}{h.importado_por ? <div className="muted pequeno">{h.importado_por}</div> : null}</td><td>{h.ficheiro}</td><td className="n">{h.linhas}</td><td className="n">{h.inseridas}</td><td className="n">{h.atualizadas}</td></tr>
               ))}
               {historico.length === 0 && <tr><td colSpan={5} className="muted">Ainda não importaste nenhum ficheiro.</td></tr>}
             </tbody>

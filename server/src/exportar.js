@@ -22,7 +22,7 @@ function nomeFolha(s, usados) {
 }
 
 export async function exportarPeriodo(periodo) {
-  const liq = liquidacao(periodo);
+  const liq = await liquidacao(periodo);
   const wb = new ExcelJS.Workbook();
   wb.creator = 'Taxas Turísticas';
   const usados = new Set();

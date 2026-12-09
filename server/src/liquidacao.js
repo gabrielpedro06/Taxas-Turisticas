@@ -1,16 +1,5 @@
-import { db, getConfig } from './db.js';
+import { sql, getConfig } from './db.js';
 import { calcularReserva, somar, prazoPeriodo, hojeISO, diasEntre, listaPeriodos, periodoAnterior } from './calc.js';
-
-/** Casas que têm de declarar num período (ativas nesse mês, mesmo que arquivadas depois). */
-function casasDoPeriodo(periodo) {
-  return db.prepare(`
-    SELECT c.*, co.nome AS concelho_nome
-    FROM casas c JOIN concelhos co ON co.id = c.concelho_id
-    WHERE (c.ativa_desde IS NULL OR c.ativa_desde = '' OR c.ativa_desde <= ?)
-      AND (c.arquivada = 0 OR c.arquivada_em >= ?)
-    ORDER BY c.codigo
-  `).all(periodo, periodo + '-01');
-}
 
 export function estadoPrazo(estado, prazo, hoje, diasAviso) {
   if (estado === 'pago') return { nivel: 'ok', dias: null };
@@ -21,34 +10,52 @@ export function estadoPrazo(estado, prazo, hoje, diasAviso) {
   return { nivel: 'normal', dias };
 }
 
-/** Liquidação completa de um mês: concelhos → casas → reservas. */
-export function liquidacao(periodo) {
-  const cfg = getConfig();
+/** Lê de uma vez tudo o que é preciso para os meses entre `de` e `ate`. */
+async function carregarDados(de, ate) {
+  const [cfg, concelhos, casas, reservas, declaracoes] = await Promise.all([
+    getConfig(),
+    sql`SELECT * FROM concelhos ORDER BY ordem, nome`,
+    sql`SELECT * FROM casas ORDER BY codigo`,
+    sql`SELECT * FROM reservas WHERE periodo BETWEEN ${de} AND ${ate} ORDER BY entrada`,
+    sql`SELECT * FROM declaracoes WHERE periodo BETWEEN ${de} AND ${ate}`,
+  ]);
+  return { cfg, concelhos, casas, reservas, declaracoes };
+}
+
+/** Casa tem de declarar o mês se já estava ativa e ainda não tinha sido arquivada. */
+function casaAtivaNoPeriodo(c, periodo) {
+  const desde = !c.ativa_desde || c.ativa_desde <= periodo;
+  const naoArquivada = !c.arquivada || (c.arquivada_em || '') >= periodo + '-01';
+  return desde && naoArquivada;
+}
+
+/** Monta a liquidação de um mês (concelhos → casas → reservas) a partir dos dados carregados. */
+function montar(periodo, d) {
+  const { cfg } = d;
   const diasAviso = Number(cfg.dias_aviso) || 7;
   const hoje = hojeISO();
   // meses anteriores ao início do controlo não geram atrasos
   const foraControlo = Boolean(cfg.periodo_inicial) && periodo < cfg.periodo_inicial;
-  const prazoDe = (estado, prazo) => (foraControlo && estado !== 'pago' ? { nivel: 'fora', dias: null } : estadoPrazo(estado, prazo, hoje, diasAviso));
+  const prazoDe = (estado, prazo) =>
+    foraControlo && estado !== 'pago' ? { nivel: 'fora', dias: null } : estadoPrazo(estado, prazo, hoje, diasAviso);
 
-  const concelhos = db.prepare('SELECT * FROM concelhos ORDER BY ordem, nome').all();
-  const porId = new Map(concelhos.map((c) => [c.id, { ...c, casas: [] }]));
-
-  const casas = casasDoPeriodo(periodo);
+  const porId = new Map(d.concelhos.map((c) => [c.id, { ...c, casas: [] }]));
   const casaPorCodigo = new Map();
-  for (const c of casas) {
+  const todasCasas = new Map(d.casas.map((c) => [c.codigo, c]));
+
+  for (const c of d.casas) {
+    if (!casaAtivaNoPeriodo(c, periodo)) continue;
     const entry = { ...c, reservas: [], declaracao: null };
     casaPorCodigo.set(c.codigo, entry);
     porId.get(c.concelho_id)?.casas.push(entry);
   }
 
-  // casas arquivadas fora do período mas com reservas neste mês
-  const todasCasas = new Map(db.prepare('SELECT * FROM casas').all().map((c) => [c.codigo, c]));
-
-  const reservas = db.prepare('SELECT * FROM reservas WHERE periodo = ? ORDER BY entrada').all(periodo);
   const semClassificacao = [];
-  for (const r of reservas) {
+  for (const r of d.reservas) {
+    if (r.periodo !== periodo) continue;
     let casa = casaPorCodigo.get(r.codigo);
     if (!casa && todasCasas.has(r.codigo)) {
+      // casa arquivada antes deste mês mas com reservas nele
       const c = todasCasas.get(r.codigo);
       casa = { ...c, reservas: [], declaracao: null };
       casaPorCodigo.set(c.codigo, casa);
@@ -60,8 +67,7 @@ export function liquidacao(periodo) {
     casa.reservas.push({ ...r, contar, calc: calcularReserva(r, concelho) });
   }
 
-  const decls = db.prepare('SELECT * FROM declaracoes WHERE periodo = ?').all(periodo);
-  const declPorCasa = new Map(decls.map((d) => [d.casa_id, d]));
+  const declPorCasa = new Map(d.declaracoes.filter((x) => x.periodo === periodo).map((x) => [x.casa_id, x]));
 
   const resultado = [];
   for (const co of porId.values()) {
@@ -91,17 +97,22 @@ export function liquidacao(periodo) {
   return { periodo, hoje, fora_controlo: foraControlo, concelhos: resultado, sem_classificacao: semClassificacao };
 }
 
+export async function liquidacao(periodo) {
+  return montar(periodo, await carregarDados(periodo, periodo));
+}
+
 /** Alertas: todas as declarações por pagar desde o período inicial até ao mês passado. */
-export function alertas() {
-  const cfg = getConfig();
+export async function alertas() {
+  const cfg = await getConfig();
   const hoje = hojeISO();
   const ate = periodoAnterior(hoje.slice(0, 7));
   const de = cfg.periodo_inicial || ate;
   if (de > ate) return { hoje, itens: [] };
 
+  const dados = await carregarDados(de, ate);
   const itens = [];
   for (const periodo of listaPeriodos(de, ate)) {
-    const liq = liquidacao(periodo);
+    const liq = montar(periodo, dados);
     for (const co of liq.concelhos) {
       const porPagar = co.casas.filter((c) => c.declaracao.estado !== 'pago');
       if (porPagar.length === 0) continue;

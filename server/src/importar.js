@@ -1,5 +1,5 @@
 import ExcelJS from 'exceljs';
-import { db, tx } from './db.js';
+import { sql } from './db.js';
 import { normalizarCodigo, diasEntre } from './calc.js';
 
 // Cabeçalhos aceites (primeira coluna que coincidir).
@@ -63,7 +63,7 @@ function encontrarFolha(wb) {
   return candidatas.find((w) => /listado|reservas/i.test(w.name)) || candidatas[0];
 }
 
-export async function importarExcel(buffer, nomeFicheiro) {
+export async function importarExcel(buffer, nomeFicheiro, utilizador) {
   const wb = new ExcelJS.Workbook();
   await wb.xlsx.load(buffer);
   const ws = encontrarFolha(wb);
@@ -105,8 +105,6 @@ export async function importarExcel(buffer, nomeFicheiro) {
     }
     const adultos = int(v[col.adultos]);
     const criancas = col.criancas ? int(v[col.criancas]) : 0;
-    const original = {};
-    cab.forEach((h, i) => { if (h && !(h in original)) original[h] = valorCelula(v[i]) ?? null; });
     linhas.push({
       numero,
       res_no: col.res_no ? String(valorCelula(v[col.res_no]) ?? '') : null,
@@ -121,54 +119,57 @@ export async function importarExcel(buffer, nomeFicheiro) {
       criancas,
       bebes: col.bebes ? int(v[col.bebes]) : 0,
       tipo: col.tipo ? String(valorCelula(v[col.tipo]) ?? '') : null,
-      original: JSON.stringify(original),
     });
   });
 
-  const existe = db.prepare('SELECT id, editada FROM reservas WHERE numero = ?');
-  const ins = db.prepare(`INSERT INTO reservas
-    (numero, res_no, codigo, entrada, saida, noites, periodo, estado, pax, adultos, criancas, bebes, tipo, importacao_id, original)
-    VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`);
-  const upd = db.prepare(`UPDATE reservas SET res_no=?, codigo=?, entrada=?, saida=?, noites=?, periodo=?, estado=?,
-    pax=?, adultos=?, criancas=?, bebes=?, tipo=?, importacao_id=?, original=? WHERE id=?`);
-  const updEstado = db.prepare('UPDATE reservas SET estado=?, importacao_id=? WHERE id=?');
+  // A mesma reserva repetida no ficheiro: fica a última linha.
+  const porNumero = new Map();
+  for (const l of linhas) porNumero.set(l.numero, l);
+  const unicas = [...porNumero.values()];
+  const periodos = [...new Set(unicas.map((l) => l.periodo))].sort();
 
-  return tx(() => {
-    const imp = db.prepare('INSERT INTO importacoes (ficheiro, linhas) VALUES (?, ?)').run(nomeFicheiro, linhas.length);
-    const impId = Number(imp.lastInsertRowid);
+  return sql.begin(async (tx) => {
+    const [imp] = await tx`INSERT INTO importacoes (ficheiro, linhas, importado_por)
+      VALUES (${nomeFicheiro}, ${unicas.length}, ${utilizador || null}) RETURNING id`;
     let inseridas = 0, atualizadas = 0, mantidas = 0;
-    const periodos = new Set();
-    for (const l of linhas) {
-      periodos.add(l.periodo);
-      const e = existe.get(l.numero);
-      if (!e) {
-        ins.run(l.numero, l.res_no, l.codigo, l.entrada, l.saida, l.noites, l.periodo, l.estado, l.pax, l.adultos, l.criancas, l.bebes, l.tipo, impId, l.original);
-        inseridas++;
-      } else if (e.editada) {
-        // reserva corrigida à mão: só atualiza o estado
-        updEstado.run(l.estado, impId, e.id);
-        mantidas++;
-      } else {
-        upd.run(l.res_no, l.codigo, l.entrada, l.saida, l.noites, l.periodo, l.estado, l.pax, l.adultos, l.criancas, l.bebes, l.tipo, impId, l.original, e.id);
-        atualizadas++;
+
+    // Uma reserva corrigida à mão (editada) só tem o estado atualizado.
+    const manter = (c) => tx.unsafe(`CASE WHEN reservas.editada THEN reservas.${c} ELSE excluded.${c} END`);
+    for (let i = 0; i < unicas.length; i += 500) {
+      const lote = unicas.slice(i, i + 500).map((l) => ({ ...l, importacao_id: imp.id }));
+      const res = await tx`
+        INSERT INTO reservas ${tx(lote, 'numero', 'res_no', 'codigo', 'entrada', 'saida', 'noites', 'periodo', 'estado',
+          'pax', 'adultos', 'criancas', 'bebes', 'tipo', 'importacao_id')}
+        ON CONFLICT (numero) DO UPDATE SET
+          estado = excluded.estado,
+          importacao_id = excluded.importacao_id,
+          res_no = ${manter('res_no')}, codigo = ${manter('codigo')}, entrada = ${manter('entrada')},
+          saida = ${manter('saida')}, noites = ${manter('noites')}, periodo = ${manter('periodo')},
+          pax = ${manter('pax')}, adultos = ${manter('adultos')}, criancas = ${manter('criancas')},
+          bebes = ${manter('bebes')}, tipo = ${manter('tipo')}
+        RETURNING (xmax::text = '0') AS inserida, editada`;
+      for (const r of res) {
+        if (r.inserida) inseridas++;
+        else if (r.editada) mantidas++;
+        else atualizadas++;
       }
     }
-    db.prepare('UPDATE importacoes SET inseridas=?, atualizadas=? WHERE id=?').run(inseridas, atualizadas, impId);
+    await tx`UPDATE importacoes SET inseridas = ${inseridas}, atualizadas = ${atualizadas + mantidas} WHERE id = ${imp.id}`;
 
-    const codigosCasas = new Set(db.prepare('SELECT codigo FROM casas').all().map((c) => c.codigo));
-    const semCasa = linhas.filter((l) => !codigosCasas.has(l.codigo)).length;
-    const semAdultos = linhas.filter((l) => l.adultos + l.criancas === 0 && l.pax > 0)
+    const codigosCasas = new Set((await tx`SELECT codigo FROM casas`).map((c) => c.codigo));
+    const semCasa = unicas.filter((l) => !codigosCasas.has(l.codigo)).length;
+    const semAdultos = unicas.filter((l) => l.adultos + l.criancas === 0 && l.pax > 0)
       .map((l) => ({ numero: l.numero, codigo: l.codigo, pax: l.pax, entrada: l.entrada }));
 
     return {
       folha: ws.name,
-      linhas: linhas.length,
+      linhas: unicas.length,
       inseridas,
       atualizadas,
       mantidas_editadas: mantidas,
       sem_classificacao: semCasa,
       sem_adultos: semAdultos,
-      periodos: [...periodos].sort(),
+      periodos,
       erros,
     };
   });

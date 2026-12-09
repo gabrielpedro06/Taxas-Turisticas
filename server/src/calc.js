@@ -120,7 +120,8 @@ export function listaPeriodos(de, ate) {
   return out;
 }
 
+// Data de hoje em Portugal (os servidores na nuvem correm em UTC).
+const FMT_LISBOA = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Lisbon', year: 'numeric', month: '2-digit', day: '2-digit' });
 export function hojeISO() {
-  const d = new Date();
-  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  return FMT_LISBOA.format(new Date()); // YYYY-MM-DD
 }

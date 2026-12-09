@@ -1,11 +1,8 @@
 // Dados iniciais: concelhos (regras) e casas ativas.
-// Corre automaticamente quando a base de dados está vazia, ou à mão com `npm run seed`.
-import { fileURLToPath } from 'node:url';
-import { db, tx } from './db.js';
 
 // dia_limite: dia do mês seguinte até ao qual se declara/paga. 31 = último dia do mês seguinte.
 const ZEROS = 'Mesmo sem dormidas é obrigatório declarar o mês a zeros.';
-const CONCELHOS = [
+export const CONCELHOS = [
   {
     nome: 'Portimão', camara: 'Câmara Municipal de Portimão', cor: '#dce6f1', ordem: 1,
     limite_noites: 7, tarifa_alta: 2, tarifa_baixa: 1, dia_limite: 31,
@@ -70,7 +67,7 @@ ${ZEROS}`,
 ];
 
 // [concelho, localidade, OBJ, nome]
-const CASAS = [
+export const CASAS = [
   ['Portimão', 'Alvor', 'PT6630.905.1', 'Alvor Bay Dream'],
   ['Portimão', 'Portimão', 'PT6650.6.1', 'Casa Ninho do Mocho'],
   ['Portimão', 'Portimão', 'PT6650.8.1', 'Apartamento do Tio_ Algarve Mor_418'],
@@ -180,47 +177,7 @@ const CASAS = [
   ['Vila Real de Santo António', 'Vila Nova de Cacela', 'PT6945.660.1', 'Orchidée'],
 ];
 
-export function seed() {
-  tx(() => {
-    const insC = db.prepare(`INSERT OR IGNORE INTO concelhos
-      (nome, camara, link, contacto, dia_limite, limite_noites, tarifa_alta, tarifa_baixa, cor, notas, ordem)
-      VALUES (?,?,?,?,?,?,?,?,?,?,?)`);
-    for (const c of CONCELHOS) {
-      insC.run(c.nome, c.camara, c.link, c.contacto, c.dia_limite, c.limite_noites, c.tarifa_alta, c.tarifa_baixa, c.cor, c.notas, c.ordem);
-    }
-    const ids = Object.fromEntries(db.prepare('SELECT id, nome FROM concelhos').all().map((c) => [c.nome, c.id]));
-    const insCasa = db.prepare('INSERT OR IGNORE INTO casas (codigo, nome, localidade, concelho_id) VALUES (?,?,?,?)');
-    for (const [concelho, localidade, codigo, nome] of CASAS) insCasa.run(codigo, nome, localidade, ids[concelho]);
-  });
-}
-
-/**
- * Atualizações de dados que correm uma única vez em bases de dados já existentes.
- * v2 (2026-12-04): prazos, links, contactos e notas confirmados para os 6 concelhos.
- */
-function atualizarDados() {
-  const feito = db.prepare("SELECT valor FROM configuracoes WHERE chave = 'dados_versao'").get();
-  if (Number(feito?.valor) >= 2) return;
-  tx(() => {
-    const upd = db.prepare('UPDATE concelhos SET dia_limite = ?, link = ?, contacto = ?, notas = ? WHERE nome = ?');
-    for (const c of CONCELHOS) upd.run(c.dia_limite, c.link, c.contacto, c.notas, c.nome);
-    db.prepare("INSERT INTO configuracoes (chave, valor) VALUES ('dados_versao', '2') ON CONFLICT(chave) DO UPDATE SET valor = excluded.valor").run();
-  });
-  console.log('Concelhos atualizados: prazos, links e contactos.');
-}
-
-export function seedSeVazio() {
-  const { n } = db.prepare('SELECT COUNT(*) AS n FROM concelhos').get();
-  if (n === 0) {
-    seed();
-    db.prepare("INSERT OR REPLACE INTO configuracoes (chave, valor) VALUES ('dados_versao', '2')").run();
-    console.log(`Base de dados criada com ${CONCELHOS.length} concelhos e ${CASAS.length} casas.`);
-  } else {
-    atualizarDados();
-  }
-}
-
-if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  seed();
-  console.log('Seed concluído (registos existentes não foram alterados).');
-}
+export const CONFIG_INICIAL = {
+  dias_aviso: '7',
+  periodo_inicial: '2026-11',
+};
