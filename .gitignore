@@ -1,0 +1,10 @@
+node_modules/
+client/dist/
+server/data/*.db
+server/data/*.db-*
+*.log
+.env
+
+# ficheiros de reservas/liquidações (dados de clientes)
+*.xlsx
+*.xlsm
