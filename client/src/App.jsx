@@ -1,9 +1,11 @@
-import { NavLink, Route, Routes, Navigate } from 'react-router-dom';
+import { NavLink, Route, Routes, Navigate, Link } from 'react-router-dom';
 import { useEffect, useState } from 'react';
-import { LayoutDashboard, ReceiptText, Home, Landmark, Upload, Settings, Euro, LogOut } from 'lucide-react';
+import { LayoutDashboard, ReceiptText, Home, Landmark, Upload, Settings, LogOut, Palette } from 'lucide-react';
 import { supabase, configurado } from './supabase.js';
 import Login from './pages/Login.jsx';
 import { ACarregar } from './components/ui.jsx';
+import { Logo, DecoracoesFundo, DecoracaoLateral } from './components/Decoracoes.jsx';
+import { useTema } from './tema.jsx';
 import { api } from './api.js';
 import Painel from './pages/Painel.jsx';
 import Liquidacao from './pages/Liquidacao.jsx';
@@ -27,6 +29,8 @@ function ContadorAlertas() {
 
 export default function App() {
   const [sessao, setSessao] = useState(undefined); // undefined = a verificar
+  const { sincronizar } = useTema();
+  const idUtilizador = sessao?.user?.id;
 
   useEffect(() => {
     if (!configurado) return;
@@ -34,6 +38,12 @@ export default function App() {
     const { data } = supabase.auth.onAuthStateChange((_e, s) => setSessao(s));
     return () => data.subscription.unsubscribe();
   }, []);
+
+  // ao entrar, aplica o tema guardado na conta
+  useEffect(() => {
+    if (idUtilizador) sincronizar(sessao.user.user_metadata);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [idUtilizador]);
 
   if (!configurado) {
     return (
@@ -45,13 +55,13 @@ export default function App() {
     );
   }
   if (sessao === undefined) return <ACarregar />;
-  if (!sessao) return <Login />;
+  if (!sessao) return <><DecoracoesFundo semLateral /><Login /></>;
 
   return (
     <div className="app">
       <aside className="lateral">
         <div className="marca">
-          <span className="marca-icone"><Euro size={19} strokeWidth={2.4} /></span>
+          <Logo tamanho={38} />
           <div>
             <strong>Taxas Turísticas</strong>
             <small>Algarve</small>
@@ -66,8 +76,10 @@ export default function App() {
           <NavLink to="/importar"><Upload size={18} />Importar reservas</NavLink>
           <NavLink to="/configuracoes"><Settings size={18} />Configurações</NavLink>
         </nav>
+        <DecoracaoLateral />
         <div className="utilizador">
           <span title={sessao.user.email}>{sessao.user.email}</span>
+          <Link className="btn-icone" to="/configuracoes#aparencia" aria-label="Mudar tema" title="Mudar tema"><Palette size={17} /></Link>
           <button className="btn-icone" onClick={() => supabase.auth.signOut()} aria-label="Sair" title="Sair"><LogOut size={17} /></button>
         </div>
       </aside>
@@ -84,6 +96,7 @@ export default function App() {
           <Route path="*" element={<Navigate to="/" />} />
         </Routes>
       </main>
+      <DecoracoesFundo />
     </div>
   );
 }

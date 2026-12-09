@@ -1,0 +1,348 @@
+/* =========================================================
+   Temas de cor. O tema "claro" é o :root de styles.css.
+   Cada tema só redefine variáveis.
+   ========================================================= */
+
+/* ---------- Escuro (base também do Halloween e da Noite estrelada) ---------- */
+[data-tema='escuro'], [data-tema='halloween'], [data-tema='noite'] {
+  color-scheme: dark;
+  --bg: #0b1120;
+  --surface: #111a2b;
+  --surface-2: #172236;
+  --border: #22304a;
+  --border-strong: #31415e;
+  --text: #e5eaf3;
+  --text-2: #c3ccda;
+  --muted: #8b98ad;
+  --faint: #64728a;
+  --hover-line: #4a5b78;
+
+  --primary: #6366f1;
+  --primary-hover: #4f46e5;
+  --primary-soft: rgba(129, 140, 248, .14);
+  --primary-ring: rgba(129, 140, 248, .4);
+  --primary-text: #a5b4fc;
+
+  --success: #34d399; --success-soft: rgba(52, 211, 153, .12); --success-line: rgba(52, 211, 153, .3); --success-text: #a7f3d0;
+  --warning: #fbbf24; --warning-soft: rgba(251, 191, 36, .12); --warning-line: rgba(251, 191, 36, .3);
+  --danger: #f87171; --danger-soft: rgba(248, 113, 113, .12); --danger-line: rgba(248, 113, 113, .3); --danger-solid: #dc2626;
+  --info: #7dd3fc; --info-soft: rgba(125, 211, 252, .1); --info-line: rgba(125, 211, 252, .28);
+  --info-hover: rgba(125, 211, 252, .18); --info-line-strong: rgba(125, 211, 252, .5);
+
+  --chip: #1c2940; --chip-text: #c3ccda; --chip-line: #2a3a56;
+  --track: #1c2940;
+  --row-line: #1a2538;
+  --row-hover: rgba(255, 255, 255, .025);
+  --barra-sel: #312e81; --barra-sel-link: #c7d2fe;
+  --destaque-a: #111a2b; --destaque-b: #161f3d; --destaque-line: #2e3470;
+  --glow: rgba(99, 102, 241, .22);
+  --overlay: rgba(0, 0, 0, .6);
+  --logo-shadow: rgba(0, 0, 0, .4);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, .3);
+  --shadow: 0 1px 3px rgba(0, 0, 0, .35), 0 6px 16px rgba(0, 0, 0, .25);
+  --shadow-lg: 0 20px 50px rgba(0, 0, 0, .55);
+}
+
+/* ---------- Oceano ---------- */
+[data-tema='oceano'] {
+  --bg: #f0f7f9;
+  --primary: #0e7490; --primary-hover: #155e75; --primary-soft: #e6f7fa; --primary-ring: rgba(14, 116, 144, .25);
+  --row-hover: #f6fcfd;
+  --barra-sel: #083344; --barra-sel-link: #a5f3fc;
+  --destaque-b: #f0fcff; --destaque-line: #cdeff6;
+  --glow: #cdf1f8;
+  --logo-a: #22b8d6; --logo-b: #0e5f78; --logo-shadow: rgba(14, 116, 144, .3);
+}
+
+/* ---------- Floresta ---------- */
+[data-tema='floresta'] {
+  --bg: #f3f7f3;
+  --primary: #15803d; --primary-hover: #166534; --primary-soft: #eaf7ee; --primary-ring: rgba(21, 128, 61, .25);
+  --row-hover: #f7fcf8;
+  --barra-sel: #052e16; --barra-sel-link: #bbf7d0;
+  --destaque-b: #f4fcf6; --destaque-line: #d3f0dc;
+  --glow: #d9f5e1;
+  --logo-a: #34c06a; --logo-b: #14532d; --logo-shadow: rgba(21, 128, 61, .3);
+  --sidebar-bg: #0f2a1b; --sidebar-line: #0f2a1b;
+  --sidebar-text: #d1e7d8; --sidebar-strong: #ffffff; --sidebar-muted: #8fb39c;
+  --sidebar-hover: rgba(255, 255, 255, .07); --sidebar-active-bg: rgba(255, 255, 255, .13); --sidebar-active-text: #ffffff;
+}
+
+/* ---------- Pôr-do-sol ---------- */
+[data-tema='por-do-sol'] {
+  --bg: #fbf6f2;
+  --primary: #c2410c; --primary-hover: #9a3412; --primary-soft: #fff1e6; --primary-ring: rgba(194, 65, 12, .25);
+  --row-hover: #fffaf6;
+  --barra-sel: #431407; --barra-sel-link: #fed7aa;
+  --destaque-b: #fff8f1; --destaque-line: #fde3cc;
+  --glow: #ffe4cc;
+  --logo-a: #fb923c; --logo-b: #9a3412; --logo-shadow: rgba(194, 65, 12, .3);
+}
+
+/* ---------- Natal (animado) ---------- */
+[data-tema='natal'] {
+  --bg: #faf6f0;
+  --primary: #166534; --primary-hover: #14532d; --primary-soft: #e9f6ed; --primary-ring: rgba(22, 101, 52, .25);
+  --row-hover: #fffbf6;
+  --barra-sel: #14532d; --barra-sel-link: #fde68a;
+  --destaque-b: #fff8f0; --destaque-line: #f6dcc8;
+  --glow: #fde2e2;
+  --logo-a: #dc2626; --logo-b: #7f1d1d; --logo-shadow: rgba(185, 28, 28, .32);
+  --sidebar-bg: linear-gradient(180deg, #8f1d1d 0%, #6d1414 100%); --sidebar-line: #6d1414;
+  --sidebar-text: #fde8e8; --sidebar-strong: #ffffff; --sidebar-muted: #f3b4b4;
+  --sidebar-hover: rgba(255, 255, 255, .09); --sidebar-active-bg: rgba(255, 255, 255, .16); --sidebar-active-text: #ffffff;
+}
+
+/* ---------- Verão Algarve (animado) ---------- */
+[data-tema='verao'] {
+  --bg: #fbf6ec;
+  --primary: #0369a1; --primary-hover: #075985; --primary-soft: #e6f3fb; --primary-ring: rgba(3, 105, 161, .25);
+  --row-hover: #fffcf5;
+  --barra-sel: #0c4a6e; --barra-sel-link: #fde68a;
+  --destaque-b: #fffaf0; --destaque-line: #f5e3bd;
+  --glow: #fde9b0;
+  --logo-a: #38bdf8; --logo-b: #0369a1; --logo-shadow: rgba(3, 105, 161, .3);
+  --sidebar-bg: linear-gradient(180deg, #0c4a6e 0%, #075985 100%); --sidebar-line: #0c4a6e;
+  --sidebar-text: #e0f2fe; --sidebar-strong: #ffffff; --sidebar-muted: #9cc9e6;
+  --sidebar-hover: rgba(255, 255, 255, .09); --sidebar-active-bg: rgba(255, 255, 255, .16); --sidebar-active-text: #ffffff;
+}
+[data-tema='verao'] .conteudo { padding-bottom: 110px; }
+
+/* Menus laterais escuros: texto claro */
+[data-tema='azulejo'], [data-tema='grafite'], [data-tema='carnaval'], [data-tema='santos'], [data-tema='outono'], [data-tema='halloween'], [data-tema='noite'] {
+  --sidebar-strong: #ffffff; --sidebar-active-text: #ffffff;
+  --sidebar-hover: rgba(255, 255, 255, .09); --sidebar-active-bg: rgba(255, 255, 255, .16);
+}
+
+/* ---------- Lavanda ---------- */
+[data-tema='lavanda'] {
+  --bg: #f7f5fc;
+  --primary: #7c3aed; --primary-hover: #6d28d9; --primary-soft: #f3edff; --primary-ring: rgba(124, 58, 237, .25); --primary-text: #6d28d9;
+  --row-hover: #fbf9ff;
+  --barra-sel: #2e1065; --barra-sel-link: #ddd6fe;
+  --destaque-b: #faf7ff; --destaque-line: #e9defd;
+  --glow: #ede4ff;
+  --logo-a: #a78bfa; --logo-b: #5b21b6; --logo-shadow: rgba(124, 58, 237, .3);
+}
+
+/* ---------- Azulejo (azul português, com padrão no menu) ---------- */
+[data-tema='azulejo'] {
+  --bg: #f3f6fb;
+  --primary: #1d4ed8; --primary-hover: #1e40af; --primary-soft: #e8efff; --primary-ring: rgba(29, 78, 216, .25); --primary-text: #1d4ed8;
+  --row-hover: #f7f9ff;
+  --barra-sel: #172554; --barra-sel-link: #bfdbfe;
+  --destaque-b: #f3f7ff; --destaque-line: #d6e2fb;
+  --glow: #dbe7ff;
+  --logo-a: #3b82f6; --logo-b: #1e3a8a; --logo-shadow: rgba(29, 78, 216, .3);
+  --sidebar-bg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.09' stroke-width='1.5'%3E%3Cpath d='M24 4 44 24 24 44 4 24z'/%3E%3Ccircle cx='24' cy='24' r='7'/%3E%3Cpath d='M0 12A12 12 0 0 0 12 0M36 0a12 12 0 0 0 12 12M48 36a12 12 0 0 0-12 12M12 48A12 12 0 0 0 0 36'/%3E%3C/g%3E%3C/svg%3E") repeat, #1e3a8a;
+  --sidebar-line: #1e3a8a; --sidebar-text: #dbeafe; --sidebar-muted: #93b4ec;
+}
+
+/* ---------- Grafite ---------- */
+[data-tema='grafite'] {
+  --bg: #f4f4f5;
+  --primary: #27272a; --primary-hover: #18181b; --primary-soft: #ececee; --primary-ring: rgba(39, 39, 42, .22); --primary-text: #18181b;
+  --row-hover: #fafafa;
+  --barra-sel: #18181b; --barra-sel-link: #e4e4e7;
+  --destaque-b: #fafafa; --destaque-line: #e4e4e7;
+  --glow: #e4e4e7;
+  --logo-a: #71717a; --logo-b: #18181b; --logo-shadow: rgba(0, 0, 0, .3);
+  --sidebar-bg: #18181b; --sidebar-line: #18181b; --sidebar-text: #e4e4e7; --sidebar-muted: #a1a1aa;
+}
+
+/* ---------- Carnaval (animado) ---------- */
+[data-tema='carnaval'] {
+  --bg: #fcf7fd;
+  --primary: #c026d3; --primary-hover: #a21caf; --primary-soft: #fbeafe; --primary-ring: rgba(192, 38, 211, .25); --primary-text: #a21caf;
+  --row-hover: #fefaff;
+  --barra-sel: #4a044e; --barra-sel-link: #fde68a;
+  --destaque-b: #fef6ff; --destaque-line: #f5d0fe;
+  --glow: #fde7ff;
+  --logo-a: #e879f9; --logo-b: #7e22ce; --logo-shadow: rgba(192, 38, 211, .3);
+  --sidebar-bg: linear-gradient(180deg, #86198f 0%, #581c87 100%); --sidebar-line: #6b1a8b;
+  --sidebar-text: #fae8ff; --sidebar-muted: #e3b5ee;
+}
+
+/* ---------- Primavera (animado) ---------- */
+[data-tema='primavera'] {
+  --bg: #fdf6f8;
+  --primary: #db2777; --primary-hover: #be185d; --primary-soft: #fdeef5; --primary-ring: rgba(219, 39, 119, .25); --primary-text: #be185d;
+  --row-hover: #fffafc;
+  --barra-sel: #500724; --barra-sel-link: #fbcfe8;
+  --destaque-b: #fff7fa; --destaque-line: #fbd5e5;
+  --glow: #fde2ee;
+  --logo-a: #f472b6; --logo-b: #65a30d; --logo-shadow: rgba(219, 39, 119, .28);
+  --sidebar-bg: linear-gradient(180deg, #ffffff 0%, #fdf2f8 60%, #ecfccb 100%);
+}
+
+/* ---------- Santos Populares (animado) ---------- */
+[data-tema='santos'] {
+  --bg: #fffaf0;
+  --primary: #e11d48; --primary-hover: #be123c; --primary-soft: #ffeef1; --primary-ring: rgba(225, 29, 72, .25); --primary-text: #be123c;
+  --row-hover: #fffcf6;
+  --barra-sel: #4c0519; --barra-sel-link: #fde68a;
+  --destaque-b: #fffaf2; --destaque-line: #fde4c4;
+  --glow: #ffe6c7;
+  --logo-a: #fb7185; --logo-b: #9f1239; --logo-shadow: rgba(225, 29, 72, .3);
+  --sidebar-bg: linear-gradient(180deg, #9f1239 0%, #7a0e2c 100%); --sidebar-line: #7a0e2c;
+  --sidebar-text: #ffe4e6; --sidebar-muted: #f4a9b8;
+}
+
+/* ---------- Outono (animado) ---------- */
+[data-tema='outono'] {
+  --bg: #faf5ee;
+  --primary: #b45309; --primary-hover: #92400e; --primary-soft: #fdf1e3; --primary-ring: rgba(180, 83, 9, .25); --primary-text: #9a4a0b;
+  --row-hover: #fffaf3;
+  --barra-sel: #451a03; --barra-sel-link: #fde68a;
+  --destaque-b: #fff8ee; --destaque-line: #f6dfc2;
+  --glow: #fde5c4;
+  --logo-a: #f59e0b; --logo-b: #9a3412; --logo-shadow: rgba(180, 83, 9, .3);
+  --sidebar-bg: linear-gradient(180deg, #5b2a0d 0%, #3d1c08 100%); --sidebar-line: #3d1c08;
+  --sidebar-text: #fde7d0; --sidebar-muted: #d6a983;
+}
+
+/* ---------- Halloween (animado, escuro) ---------- */
+[data-tema='halloween'] {
+  --bg: #120d1d; --surface: #1a1328; --surface-2: #221936; --border: #32264a; --border-strong: #43345f;
+  --text: #ede7f6; --text-2: #cfc4e2; --muted: #9a8db3; --faint: #6f6388; --hover-line: #5a4880;
+  --primary: #ea580c; --primary-hover: #c2410c; --primary-soft: rgba(249, 115, 22, .14); --primary-ring: rgba(249, 115, 22, .4); --primary-text: #fdba74;
+  --chip: #251b3a; --chip-line: #3a2c56; --track: #251b3a; --row-line: #241a37;
+  --barra-sel: #431407; --barra-sel-link: #fed7aa;
+  --destaque-a: #1a1328; --destaque-b: #261633; --destaque-line: #4a2d5a;
+  --glow: rgba(234, 88, 12, .2);
+  --logo-a: #fb923c; --logo-b: #6b21a8;
+  --sidebar-bg: linear-gradient(180deg, #1c0f2e 0%, #110a1d 100%); --sidebar-line: #2a1a40;
+  --sidebar-text: #e9ddfb; --sidebar-muted: #a48cc8; --sidebar-active-text: #fdba74;
+}
+
+/* ---------- Noite estrelada (animado, escuro) ---------- */
+[data-tema='noite'] {
+  --bg: #0b1026; --surface: #121937; --surface-2: #18214a; --border: #252f63; --border-strong: #34407a;
+  --text: #e6e9fb; --text-2: #c3c9ea; --muted: #8e97c4; --faint: #646d9c; --hover-line: #4a558f;
+  --primary: #5b6cff; --primary-hover: #4553e6; --primary-soft: rgba(91, 108, 255, .15); --primary-ring: rgba(91, 108, 255, .4); --primary-text: #fcd34d;
+  --chip: #1b2452; --chip-line: #2b3670; --track: #1b2452; --row-line: #19214a;
+  --barra-sel: #1e1b4b; --barra-sel-link: #fde68a;
+  --destaque-a: #121937; --destaque-b: #182050; --destaque-line: #303b80;
+  --glow: rgba(252, 211, 77, .12);
+  --logo-a: #4f5fe0; --logo-b: #141b4d;
+  --sidebar-bg: linear-gradient(180deg, #0e1433 0%, #070b1f 100%); --sidebar-line: #1a2250;
+  --sidebar-text: #dfe3fb; --sidebar-muted: #8a93c4; --sidebar-active-text: #fcd34d;
+}
+
+/* =========================================================
+   Decorações animadas (por cima da app, não intercetam cliques)
+   ========================================================= */
+.deco { position: fixed; pointer-events: none; z-index: 15; }
+.deco-lateral { position: relative; pointer-events: none; display: flex; justify-content: center; align-items: flex-end; gap: 6px; margin: 12px 0 4px; }
+
+.luz { animation: piscar 1.6s ease-in-out infinite; transform-origin: 50% 0; }
+.luz:nth-child(3n + 1) { animation-delay: -.5s; }
+.luz:nth-child(3n + 2) { animation-delay: -1.1s; }
+@keyframes piscar { 0%, 100% { opacity: 1; filter: drop-shadow(0 0 4px currentColor); } 50% { opacity: .45; filter: none; } }
+
+/* Boneco de neve e árvore */
+.boneco { animation: abanar 4s ease-in-out infinite; transform-origin: 50% 100%; }
+@keyframes abanar { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
+.estrela { animation: brilhar 2s ease-in-out infinite; transform-origin: center; transform-box: fill-box; }
+@keyframes brilhar { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: .6; transform: scale(.82); } }
+
+/* Verão: sol, ondas e gaivota */
+.raios { animation: girar 24s linear infinite; transform-origin: center; transform-box: fill-box; }
+@keyframes girar { to { transform: rotate(360deg); } }
+.deco-ondas { left: 248px; right: 0; bottom: 0; height: 90px; overflow: hidden; }
+.onda { position: absolute; bottom: 0; left: 0; width: 200%; height: 100%; animation: ondular 14s linear infinite; }
+.onda.tras { animation-duration: 22s; animation-direction: reverse; bottom: 10px; opacity: .5; }
+@keyframes ondular { to { transform: translateX(-50%); } }
+/* Coisas a cair (neve, pétalas, folhas, confetis) */
+.deco-queda { inset: 0; overflow: hidden; }
+.particula { position: absolute; top: -30px; animation: cair linear infinite, balancar ease-in-out infinite alternate; }
+.particula > span { display: block; }
+.particula .giro { animation: rodar linear infinite; }
+@keyframes cair { to { transform: translateY(calc(100vh + 50px)); } }
+@keyframes balancar { from { margin-left: -14px; } to { margin-left: 14px; } }
+@keyframes rodar { to { transform: rotate3d(1, .6, .2, 360deg); } }
+
+/* Fio no topo (luzes de Natal, bandeirinhas) */
+.deco-fio { top: 0; left: 248px; right: 0; height: 34px; }
+.deco-fio svg.fio { position: absolute; inset: 0; width: 100%; height: 100%; }
+.bandeirinha { animation: bandeira 2.4s ease-in-out infinite; transform-origin: 50% 0; }
+@keyframes bandeira { 0%, 100% { transform: rotate(-7deg); } 50% { transform: rotate(7deg); } }
+
+/* Bichos a voar (gaivota, morcegos) */
+.deco-voador { left: 0; animation: voar 26s linear infinite; }
+.asa-bater { animation: bater 1.1s ease-in-out infinite; }
+.morcego .asa-bater { animation-duration: .35s; }
+@keyframes voar { from { transform: translateX(-80px); } to { transform: translateX(calc(100vw + 80px)); } }
+@keyframes bater { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(.55); } }
+
+/* Bonecos no menu */
+.flutuar { animation: flutuar 3.2s ease-in-out infinite; }
+@keyframes flutuar { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+.asas-borboleta { animation: asas .5s ease-in-out infinite; transform-origin: center; transform-box: fill-box; }
+@keyframes asas { 0%, 100% { transform: scaleX(1); } 50% { transform: scaleX(.35); } }
+.nadar { animation: nadar 2.6s ease-in-out infinite; transform-origin: 70% 50%; }
+@keyframes nadar { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg) translateX(-3px); } }
+.chama { animation: chama 1.8s ease-in-out infinite; }
+@keyframes chama { 0%, 100% { opacity: 1; } 40% { opacity: .55; } 60% { opacity: .9; } 75% { opacity: .65; } }
+.piscar-olhos { animation: olhos 5s infinite; transform-origin: 50% 0; transform-box: fill-box; }
+@keyframes olhos { 0%, 92%, 100% { transform: scaleY(0); } 95% { transform: scaleY(1); } }
+.zzz { animation: zzz 3s ease-in-out infinite; }
+@keyframes zzz { 0% { opacity: 0; transform: translateY(4px); } 40% { opacity: 1; } 100% { opacity: 0; transform: translateY(-6px); } }
+
+/* Halloween: teia com aranha no canto */
+.deco-teia { top: 0; right: 0; }
+.deco-teia .aranha { position: absolute; top: 0; right: 46px; animation: aranha 7s ease-in-out infinite; transform-origin: 50% 0; }
+@keyframes aranha { 0%, 100% { transform: translateY(-14px); } 50% { transform: translateY(18px); } }
+
+/* Noite estrelada: estrelas atrás dos cartões */
+.deco-atras { z-index: -1; }
+.deco-estrelas { inset: 0; overflow: hidden; }
+.estrelinha { position: absolute; border-radius: 50%; background: #fef9c3; box-shadow: 0 0 6px #fde68a; animation: cintilar ease-in-out infinite; }
+@keyframes cintilar { 0%, 100% { opacity: .9; } 50% { opacity: .2; } }
+.estrela-cadente {
+  position: absolute; top: 12%; left: 30%; width: 110px; height: 2px; border-radius: 2px; opacity: 0;
+  background: linear-gradient(90deg, rgba(255,255,255,0), #fef9c3); transform: rotate(-24deg);
+  animation: cadente 9s ease-in infinite;
+}
+@keyframes cadente {
+  0%, 88% { opacity: 0; transform: rotate(-24deg) translateX(0); }
+  90% { opacity: 1; }
+  100% { opacity: 0; transform: rotate(-24deg) translateX(-320px); }
+}
+
+/* Sem animações: escolhido pelo utilizador */
+[data-animacoes='nao'] .deco, [data-animacoes='nao'] .deco *, [data-animacoes='nao'] .deco-lateral, [data-animacoes='nao'] .deco-lateral * { animation: none !important; }
+
+@media (max-width: 900px) {
+  .deco-fio, .deco-ondas { left: 0; }
+}
+
+/* =========================================================
+   Seletor de temas (Configurações)
+   ========================================================= */
+.grelha-temas { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 12px; margin-bottom: 16px; }
+.cartao-tema {
+  display: flex; flex-direction: column; gap: 8px; padding: 10px; border: 2px solid var(--border); border-radius: var(--radius);
+  background: var(--surface); cursor: pointer; text-align: left; font: inherit; color: var(--text);
+  transition: border-color var(--t), box-shadow var(--t);
+}
+.cartao-tema:hover { border-color: var(--hover-line); }
+.cartao-tema:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--primary-ring); }
+.cartao-tema.ativo { border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-ring); }
+.mini { display: flex; height: 70px; border-radius: 8px; overflow: hidden; border: 1px solid rgba(0, 0, 0, .08); }
+.mini-lado { width: 30%; display: flex; flex-direction: column; gap: 5px; padding: 8px 6px; }
+.mini-lado span { height: 5px; border-radius: 3px; background: currentColor; opacity: .35; }
+.mini-lado span:first-child { opacity: .9; }
+.mini-corpo { flex: 1; padding: 8px; display: flex; flex-direction: column; gap: 6px; }
+.mini-cartao { height: 22px; border-radius: 5px; }
+.mini-botao { width: 46%; height: 10px; border-radius: 4px; }
+.cartao-tema-nome { display: flex; align-items: center; justify-content: space-between; gap: 6px; font-weight: 600; font-size: 13px; }
+.cartao-tema-nome small { font-weight: 500; color: var(--muted); display: inline-flex; align-items: center; gap: 3px; }
+.mini-auto { display: grid; grid-template-columns: repeat(4, 1fr); }
+.interruptor { display: flex; align-items: center; gap: 10px; cursor: pointer; font-weight: 500; }
+.interruptor input { width: 36px; height: 20px; appearance: none; background: var(--border-strong); border-radius: 999px; position: relative; cursor: pointer; transition: background var(--t); border: 0; padding: 0; }
+.interruptor input::after { content: ''; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 50%; background: #fff; transition: transform var(--t); box-shadow: var(--shadow-sm); }
+.interruptor input:checked { background: var(--primary); }
+.interruptor input:checked::after { transform: translateX(16px); }
+.mini-auto .mini { border: 0; border-radius: 0; height: 100%; }
+.titulo-grupo-temas { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 4px 0 10px; }

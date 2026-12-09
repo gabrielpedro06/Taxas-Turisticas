@@ -1,6 +1,7 @@
 import { useState } from 'react';
-import { Euro, LogIn, AlertCircle } from 'lucide-react';
+import { LogIn, AlertCircle } from 'lucide-react';
 import { supabase } from '../supabase.js';
+import { Logo } from '../components/Decoracoes.jsx';
 
 export default function Login() {
   const [email, setEmail] = useState('');
@@ -20,7 +21,7 @@ export default function Login() {
   return (
     <div className="login-fundo">
       <form className="login-cartao" onSubmit={entrar}>
-        <span className="marca-icone grande"><Euro size={24} strokeWidth={2.4} /></span>
+        <Logo tamanho={56} />
         <h1>Taxas Turísticas</h1>
         <p className="muted">Entra com a tua conta para continuar.</p>
         <label className="campo">
